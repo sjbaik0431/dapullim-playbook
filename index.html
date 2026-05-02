@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>다풀림 통합 운영 플레이북 — Obsidian × Claude Code × BSJ AI HUB</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root { --accent: #4f46e5; --accent-light: #6366f1; --bg: #0f172a; }
+  body { font-family: -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  .gradient-text { background: linear-gradient(90deg,#6366f1,#a855f7,#ec4899); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .card { transition: all .2s ease; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(99,102,241,.15); }
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::before { content: "▶"; display: inline-block; margin-right: .5rem; transition: transform .2s; color: var(--accent-light); font-size: .75rem; }
+  details[open] > summary::before { transform: rotate(90deg); }
+  .scenario-card { border-left: 3px solid #6366f1; }
+  .scenario-card.obs { border-left-color: #8b5cf6; }
+  .scenario-card.cc { border-left-color: #f59e0b; }
+  .scenario-card.both { border-left-color: #10b981; }
+  .scenario-card.hub { border-left-color: #ef4444; }
+  .badge-obs { background: #ddd6fe; color: #5b21b6; }
+  .badge-cc { background: #fed7aa; color: #9a3412; }
+  .badge-both { background: #a7f3d0; color: #065f46; }
+  .badge-hub { background: #fecaca; color: #991b1b; }
+  .filter-btn.active { background: var(--accent); color: white; }
+  kbd { background: #f3f4f6; border: 1px solid #d1d5db; border-radius: 4px; padding: 2px 6px; font-size: .8em; font-family: monospace; box-shadow: 0 1px 0 rgba(0,0,0,0.1); }
+  .toc-item { transition: all .15s; }
+  .toc-item:hover { padding-left: 1.5rem; color: var(--accent); }
+  .toc-item.active { background: #eef2ff; color: var(--accent); border-left: 3px solid var(--accent); padding-left: calc(1rem - 3px); }
+  .anchor { scroll-margin-top: 5rem; }
+  pre { background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 6px; overflow-x: auto; font-size: .8rem; }
+  code:not(pre code) { background: #f1f5f9; padding: 1px 6px; border-radius: 4px; font-size: .85em; color: #be185d; }
+  .stat-card { background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); }
+  .progress-bar { height: 6px; background: #e5e7eb; border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #6366f1, #a855f7); transition: width .5s; }
+  @media print { .no-print { display: none !important; } body { font-size: 10pt; } }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+<!-- Header -->
+<header class="bg-white shadow-sm sticky top-0 z-40 border-b">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold">다</div>
+      <div>
+        <h1 class="font-bold text-lg leading-tight">다풀림 통합 운영 플레이북</h1>
+        <p class="text-xs text-slate-500">Obsidian × Claude Code × BSJ AI HUB</p>
+      </div>
+    </div>
+    <div class="hidden md:flex items-center gap-2 no-print">
+      <input id="search" type="search" placeholder="시나리오 검색... (예: 미팅, 백업, 입찰)" class="px-4 py-2 border rounded-lg w-64 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      <button onclick="window.print()" class="px-3 py-2 text-sm border rounded-lg hover:bg-slate-100">🖨 인쇄</button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 text-white py-16">
+  <div class="max-w-7xl mx-auto px-4 text-center">
+    <h2 class="text-4xl md:text-5xl font-bold mb-4">
+      80개+ 활용 시나리오로<br/>
+      <span class="text-yellow-300">개인 명령 센터</span>를 풀가동하세요
+    </h2>
+    <p class="text-lg md:text-xl text-indigo-100 mb-8 max-w-3xl mx-auto">
+      옵시디언으로 직관·관계를 보고, 클로드 코드로 일괄 작업·자동화를 돌리고,<br/>
+      BSJ AI HUB로 모든 KPI를 한 곳에서 모니터링합니다.
+    </p>
+    <div class="flex flex-wrap justify-center gap-4 text-sm">
+      <a href="#start" class="bg-white text-indigo-600 px-6 py-3 rounded-lg font-semibold hover:bg-yellow-50">🚀 처음 시작하기</a>
+      <a href="#daily" class="bg-indigo-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-800">📅 매일 루틴</a>
+      <a href="#scenarios" class="bg-purple-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-800">📚 전체 시나리오</a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Strip -->
+<section class="bg-white py-8 border-b">
+  <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-5 gap-6 text-center">
+    <div><div class="text-3xl font-bold text-indigo-600">2</div><div class="text-xs text-slate-500">옵시디언 볼트</div></div>
+    <div><div class="text-3xl font-bold text-purple-600">317</div><div class="text-xs text-slate-500">활성 노트</div></div>
+    <div><div class="text-3xl font-bold text-pink-600">15</div><div class="text-xs text-slate-500">Object Type</div></div>
+    <div><div class="text-3xl font-bold text-orange-600">21</div><div class="text-xs text-slate-500">AI 스킬</div></div>
+    <div><div class="text-3xl font-bold text-green-600">80+</div><div class="text-xs text-slate-500">활용 시나리오</div></div>
+  </div>
+</section>
+
+<div class="max-w-7xl mx-auto px-4 py-8 flex gap-8">
+
+<!-- TOC Sidebar -->
+<aside class="hidden lg:block w-64 flex-shrink-0 no-print">
+  <nav class="sticky top-20 space-y-1 text-sm">
+    <div class="font-bold text-xs uppercase text-slate-400 mb-2 px-3">목차</div>
+    <a href="#start" class="toc-item block px-3 py-2 rounded">🚀 시작하기</a>
+    <a href="#systems" class="toc-item block px-3 py-2 rounded">🏛 3 시스템 개요</a>
+    <a href="#daily" class="toc-item block px-3 py-2 rounded">📅 매일 루틴</a>
+    <a href="#weekly" class="toc-item block px-3 py-2 rounded">📊 매주·매월</a>
+    <a href="#obsidian" class="toc-item block px-3 py-2 rounded">🟦 옵시디언 활용 30+</a>
+    <a href="#claude-code" class="toc-item block px-3 py-2 rounded">🟧 클로드코드 활용 30+</a>
+    <a href="#scenarios" class="toc-item block px-3 py-2 rounded">🤝 협업 시나리오 15+</a>
+    <a href="#zettelkasten" class="toc-item block px-3 py-2 rounded">💡 Zettelkasten 사고법</a>
+    <a href="#hub" class="toc-item block px-3 py-2 rounded">🖥 BSJ AI HUB</a>
+    <a href="#shortcuts" class="toc-item block px-3 py-2 rounded">⌨ 단축키 레퍼런스</a>
+    <a href="#troubleshooting" class="toc-item block px-3 py-2 rounded">🔧 트러블슈팅</a>
+    <a href="#roadmap" class="toc-item block px-3 py-2 rounded">🛣 성장 로드맵</a>
+  </nav>
+</aside>
+
+<!-- Main Content -->
+<main class="flex-1 min-w-0 space-y-12">
+
+<!-- ==================== START ==================== -->
+<section id="start" class="anchor">
+  <h2 class="text-3xl font-bold mb-6 flex items-center gap-2">🚀 처음 시작하기 <span class="text-sm font-normal text-slate-400">10분 안에 풀세팅</span></h2>
+
+  <div class="grid md:grid-cols-3 gap-4">
+    <div class="card bg-white p-6 rounded-xl border">
+      <div class="text-2xl mb-2">1️⃣</div>
+      <h3 class="font-bold mb-2">옵시디언 실행</h3>
+      <p class="text-sm text-slate-600 mb-3">두 볼트(Ontology, Zettelkasten) 둘 다 등록</p>
+      <ol class="text-xs text-slate-500 space-y-1 list-decimal list-inside">
+        <li>옵시디언 → Open folder as vault</li>
+        <li>Ontology 선택 → 첫 번째 인스턴스</li>
+        <li>좌하단 vault 아이콘 → Open another vault</li>
+        <li>Zettelkasten 선택 → 두 번째 인스턴스</li>
+      </ol>
+    </div>
+    <div class="card bg-white p-6 rounded-xl border">
+      <div class="text-2xl mb-2">2️⃣</div>
+      <h3 class="font-bold mb-2">BSJ AI HUB 시작</h3>
+      <p class="text-sm text-slate-600 mb-3">매일 아침 한 번이면 충분</p>
+      <ol class="text-xs text-slate-500 space-y-1 list-decimal list-inside">
+        <li><code>_종합보고서/bsj-ai-hub/start.bat</code> 더블클릭</li>
+        <li>5초 후 Edge가 <code>localhost:8765</code> 자동 오픈</li>
+        <li>9패널 KPI 좌→우 스캔 (60초)</li>
+        <li>빨간 숫자 있으면 즉시 Inbox로</li>
+      </ol>
+    </div>
+    <div class="card bg-white p-6 rounded-xl border">
+      <div class="text-2xl mb-2">3️⃣</div>
+      <h3 class="font-bold mb-2">클로드 코드 워크 디렉터리</h3>
+      <p class="text-sm text-slate-600 mb-3">필요할 때만 켬</p>
+      <ol class="text-xs text-slate-500 space-y-1 list-decimal list-inside">
+        <li>터미널에서 <code>cd "OneDrive\문서\클로드코드"</code></li>
+        <li><code>claude</code> 명령 실행</li>
+        <li>스킬은 <code>/스킬명</code> 으로 호출</li>
+        <li>예: <code>/morning</code>, <code>/client</code>, <code>/memo</code></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="mt-6 p-4 bg-yellow-50 border-l-4 border-yellow-400 rounded">
+    <p class="text-sm"><strong>⚡ 1줄 진단</strong>: 셋 다 켰을 때 좌측 옵시디언(Ontology) + 중앙 BSJ HUB(Edge) + 우측 클로드 코드(터미널) 3분할이 정석입니다.</p>
+  </div>
+</section>
+
+<!-- ==================== SYSTEMS ==================== -->
+<section id="systems" class="anchor">
+  <h2 class="text-3xl font-bold mb-6">🏛 3 시스템 개요</h2>
+
+  <div class="grid md:grid-cols-3 gap-4">
+    <div class="bg-purple-50 p-6 rounded-xl border-2 border-purple-200">
+      <div class="font-bold text-purple-800 mb-2">🟦 옵시디언 — 시각·탐색</div>
+      <ul class="text-sm space-y-1 text-purple-700">
+        <li>• 그래프뷰로 관계 한눈에</li>
+        <li>• 빠른 검색 / 백링크</li>
+        <li>• 노트 1건 작성·편집</li>
+        <li>• Excalidraw 손그림</li>
+        <li>• Dataview 동적 쿼리</li>
+      </ul>
+      <div class="mt-3 text-xs text-purple-600">최강점: <strong>인지·직관</strong></div>
+    </div>
+    <div class="bg-orange-50 p-6 rounded-xl border-2 border-orange-200">
+      <div class="font-bold text-orange-800 mb-2">🟧 클로드 코드 — 자동화·일괄</div>
+      <ul class="text-sm space-y-1 text-orange-700">
+        <li>• 100건 일괄 수정</li>
+        <li>• Frontmatter 쿼리·갱신</li>
+        <li>• 외부 데이터 import</li>
+        <li>• 보고서·HTML 자동 생성</li>
+        <li>• 21개 스킬 오케스트레이션</li>
+      </ul>
+      <div class="mt-3 text-xs text-orange-600">최강점: <strong>속도·규모</strong></div>
+    </div>
+    <div class="bg-red-50 p-6 rounded-xl border-2 border-red-200">
+      <div class="font-bold text-red-800 mb-2">🖥 BSJ AI HUB — 모니터링·캡처</div>
+      <ul class="text-sm space-y-1 text-red-700">
+        <li>• KPI 6종 실시간</li>
+        <li>• Anchor 5인 자동 추출</li>
+        <li>• 캡처 3종 (텍스트·음성·파일)</li>
+        <li>• 21 스킬 런처</li>
+        <li>• 큐 자동 watcher</li>
+      </ul>
+      <div class="mt-3 text-xs text-red-600">최강점: <strong>전체 조망</strong></div>
+    </div>
+  </div>
+
+  <details class="mt-6 bg-white p-4 rounded border">
+    <summary class="font-semibold">📐 어디서 무엇을? (1초 의사결정 표)</summary>
+    <table class="w-full mt-3 text-sm border-collapse">
+      <thead><tr class="bg-slate-100"><th class="p-2 text-left">상황</th><th class="p-2 text-left">최적 도구</th><th class="p-2 text-left">왜</th></tr></thead>
+      <tbody>
+        <tr class="border-t"><td class="p-2">미팅 직후 메모</td><td class="p-2">🖥 HUB Capture</td><td class="p-2">Cmd+K 5초</td></tr>
+        <tr class="border-t"><td class="p-2">"이 인물 누구지" 검색</td><td class="p-2">🟦 옵시디언</td><td class="p-2">Ctrl+O 1초</td></tr>
+        <tr class="border-t"><td class="p-2">"카드내역서 → 가계부 표"</td><td class="p-2">🟧 클로드 코드</td><td class="p-2">스킬 자동 처리</td></tr>
+        <tr class="border-t"><td class="p-2">관계도 시각화</td><td class="p-2">🟦 옵시디언 Graph</td><td class="p-2">로컬 그래프뷰</td></tr>
+        <tr class="border-t"><td class="p-2">노트 30건 frontmatter 수정</td><td class="p-2">🟧 클로드 코드</td><td class="p-2">일괄 처리</td></tr>
+        <tr class="border-t"><td class="p-2">오늘 KPI 한눈 점검</td><td class="p-2">🖥 HUB</td><td class="p-2">9패널 모니터</td></tr>
+        <tr class="border-t"><td class="p-2">아이디어 영구화</td><td class="p-2">🟦 Zettelkasten</td><td class="p-2">2 Permanent</td></tr>
+        <tr class="border-t"><td class="p-2">PDF → 노트 자동 분해</td><td class="p-2">🟧 클로드 코드</td><td class="p-2">PDF 스킬</td></tr>
+      </tbody>
+    </table>
+  </details>
+</section>
+
+<!-- ==================== DAILY ROUTINE ==================== -->
+<section id="daily" class="anchor">
+  <h2 class="text-3xl font-bold mb-6">📅 매일 루틴 — 시간대별 동선</h2>
+
+  <div class="space-y-4">
+
+    <details open class="card bg-white p-5 rounded-xl border">
+      <summary class="font-bold text-lg flex items-center gap-2">🌅 06:00–07:30 모닝 루틴 <span class="text-xs font-normal text-slate-400 ml-auto">15분</span></summary>
+      <div class="mt-4 grid md:grid-cols-3 gap-4 text-sm">
+        <div class="border-l-4 border-orange-400 pl-3">
+          <div class="font-semibold text-orange-700">06:00</div>
+          <div>BSJ-AI-HUB-Build (자동)</div>
+          <div class="text-slate-500 text-xs">data.json 갱신 · 30분 주기 시작</div>
+        </div>
+        <div class="border-l-4 border-orange-400 pl-3">
+          <div class="font-semibold text-orange-700">07:10</div>
+          <div>BSJ-AI-HUB-JPlane + Morning</div>
+          <div class="text-slate-500 text-xs">큐 적재 → watcher 자동 처리 → HTML 생성</div>
+        </div>
+        <div class="border-l-4 border-purple-400 pl-3">
+          <div class="font-semibold text-purple-700">07:30</div>
+          <div>HUB 대시보드 직접 확인</div>
+          <div class="text-slate-500 text-xs">Edge 자동 오픈 → 9패널 스캔</div>
+        </div>
+      </div>
+      <div class="mt-4 p-3 bg-yellow-50 rounded text-xs">
+        💡 <strong>Tip</strong>: KPI 패널의 "단절 위험" 빨간 칩이 보이면 Inbox 위젯에 "오늘 안에 A에게 안부" 즉시 캡처. 1분 행동이 6개월 단절을 막습니다.
+      </div>
+    </details>
+
+    <details class="card bg-white p-5 rounded-xl border">
+      <summary class="font-bold text-lg flex items-center gap-2">☕ 09:00–11:30 오전 작업 <span class="text-xs font-normal text-slate-400 ml-auto">미팅·자문·집중</span></summary>
+      <div class="mt-4 space-y-3 text-sm">
+        <div class="flex gap-3 items-start">
+          <span class="badge-obs px-2 py-1 rounded text-xs font-semibold">옵시디언</span>
+          <div class="flex-1">미팅 5분 전 → 인물 노트 + 로컬 그래프뷰 사전 점검 (1depth 인접 노드만)</div>
+        </div>
+        <div class="flex gap-3 items-start">
+          <span class="badge-hub px-2 py-1 rounded text-xs font-semibold">HUB</span>
+          <div class="flex-1">미팅 직후 → Cmd+K → 핵심 결정·다음액션·합의금액만 캡처 (45초)</div>
+        </div>
+        <div class="flex gap-3 items-start">
+          <span class="badge-cc px-2 py-1 rounded text-xs font-semibold">클로드</span>
+          <div class="flex-1">집중 작업 시작 전 → <code>/client {회사명}</code> 으로 사전 인텔리전스 HTML 생성 → 작업 중 참고</div>
+        </div>
+      </div>
+    </details>
+
+    <details class="card bg-white p-5 rounded-xl border">
+      <summary class="font-bold text-lg flex items-center gap-2">🍱 12:00–13:00 점심·전환 <span class="text-xs font-normal text-slate-400 ml-auto">머리 비우기</span></summary>
+      <div class="mt-4 text-sm">
+        <p class="mb-2">오전에 받은 이메일·전화·카톡을 일괄 처리하기 좋은 시간.</p>
+        <ul class="space-y-2 list-disc list-inside text-slate-600">
+          <li>HUB Inbox 위젯에 5건 이상 쌓였으면 점심 후 일괄 옵시디언으로 정식 노드화</li>
+          <li>Gmail 답장은 클로드 <code>/memo</code> 스킬로 일괄 초안 생성 → 검토 후 발송</li>
+          <li>긴급 응대 외에는 작업 모드로 안 돌아가기 (점심 = brain reset)</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="card bg-white p-5 rounded-xl border">
+      <summary class="font-bold text-lg flex items-center gap-2">📞 13:00–17:30 오후 운영 <span class="text-xs font-normal text-slate-400 ml-auto">고객 응대·실행</span></summary>
+      <div class="mt-4 space-y-3 text-sm">
+        <ul class="space-y-2 list-disc list-inside text-slate-600">
+          <li>고객 통화 후 → HUB 음성 캡처 (Web Speech API) → 30초 메모</li>
+          <li>중요 결정 → 옵시디언 <code>08-decisions/</code> 에 즉시 노트화 (decided_at, summary 필수)</li>
+          <li>견적·제안 작업 → 클로드 <code>/bid-proposal</code> 또는 <code>/client</code> 활용</li>
+          <li>Money 거래 발생 → <code>09-money/</code> 노드 생성 (amount_krw, direction)</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="card bg-white p-5 rounded-xl border">
+      <summary class="font-bold text-lg flex items-center gap-2">🌙 19:00–22:00 저녁 정리·학습 <span class="text-xs font-normal text-slate-400 ml-auto">15분 inbox 비우기</span></summary>
+      <div class="mt-4 space-y-3 text-sm">
+        <div class="flex gap-3"><span class="text-orange-600 font-bold">19:00</span><div>HUB Inbox 5건 검토 → 옵시디언 정식 폴더로 분류·이동</div></div>
+        <div class="flex gap-3"><span class="text-orange-600 font-bold">19:15</span><div>오늘 만난 인물 last_contact 갱신 (frontmatter)</div></div>
+        <div class="flex gap-3"><span class="text-orange-600 font-bold">21:00</span><div>책·아티클 읽다가 통찰 → Zettelkasten <code>0 Inbox</code> 에 캡처</div></div>
+        <div class="flex gap-3"><span class="text-orange-600 font-bold">21:45</span><div>일주일 모은 통찰 중 1개를 영구노트로 승격 (격주 1건이면 충분)</div></div>
+      </div>
+      <div class="mt-4 p-3 bg-indigo-50 rounded text-xs">
+        💡 <strong>핵심</strong>: 저녁 15분이 "오늘 받은 정보"를 "내일 활용 가능한 자산"으로 바꿉니다. 저녁 정리 안 하면 inbox는 1주일 안에 50건이 쌓여 부담이 됩니다.
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ==================== WEEKLY/MONTHLY ==================== -->
+<section id="weekly" class="anchor">
+  <h2 class="text-3xl font-bold mb-6">📊 매주·매월 정기 작업</h2>
+
+  <div class="grid md:grid-cols-2 gap-4">
+    <div class="card bg-white p-6 rounded-xl border">
+      <h3 class="font-bold text-lg mb-3">📆 매주 일요일 — 60분</h3>
+      <ol class="space-y-3 text-sm">
+        <li class="flex gap-3"><span class="font-bold text-indigo-600">09:00</span><div><div class="font-semibold">자동: weekly-report</div><div class="text-xs text-slate-500">큐 watcher가 HTML 생성</div></div></li>
+        <li class="flex gap-3"><span class="font-bold text-indigo-600">09:30</span><div><div class="font-semibold">자동: 10-network</div><div class="text-xs text-slate-500">인맥 단절 위험 분석</div></div></li>
+        <li class="flex gap-3"><span class="font-bold text-indigo-600">10:00</span><div><div class="font-semibold">HUB 대시보드 검토</div><div class="text-xs text-slate-500">두 보고서 iframe으로 확인</div></div></li>
+        <li class="flex gap-3"><span class="font-bold text-indigo-600">10:30</span><div><div class="font-semibold">Anchor 5인 액션 1개씩</div><div class="text-xs text-slate-500">캘린더에 등록</div></div></li>
+        <li class="flex gap-3"><span class="font-bold text-indigo-600">11:00</span><div><div class="font-semibold">Zettelkasten 통찰 1개 승격</div><div class="text-xs text-slate-500">2 Permanent로 이동</div></div></li>
+      </ol>
+    </div>
+
+    <div class="card bg-white p-6 rounded-xl border">
+      <h3 class="font-bold text-lg mb-3">🗓 매월 마지막 일요일 — 120분</h3>
+      <ol class="space-y-3 text-sm">
+        <li class="flex gap-3"><span class="font-bold text-purple-600">①</span><div><div class="font-semibold">클로드: 정합성 검사</div><div class="text-xs text-slate-500">고립 노트·중복·schema 위반 진단</div></div></li>
+        <li class="flex gap-3"><span class="font-bold text-purple-600">②</span><div><div class="font-semibold">옵시디언: 진단 결과 직접 정리</div><div class="text-xs text-slate-500">그래프뷰로 시각 확인</div></div></li>
+        <li class="flex gap-3"><span class="font-bold text-purple-600">③</span><div><div class="font-semibold">클로드: build-log 갱신</div><div class="text-xs text-slate-500">P-단계 진척 기록</div></div></li>
+        <li class="flex gap-3"><span class="font-bold text-purple-600">④</span><div><div class="font-semibold">12원리 MOC 회고</div><div class="text-xs text-slate-500">새 원리 후보 시드</div></div></li>
+        <li class="flex gap-3"><span class="font-bold text-purple-600">⑤</span><div><div class="font-semibold">월간 성과 한 페이지 요약</div><div class="text-xs text-slate-500">case·money·decision 통합</div></div></li>
+      </ol>
+    </div>
+
+    <div class="card bg-white p-6 rounded-xl border">
+      <h3 class="font-bold text-lg mb-3">🌍 분기 회고 — 180분</h3>
+      <ul class="space-y-2 text-sm list-disc list-inside text-slate-600">
+        <li>10-timeline의 분기 노트 (예: 2026-Q2) 본문 작성</li>
+        <li>입찰·수임 통계 산출 (Dataview 쿼리)</li>
+        <li>고객별 만족도·재구매율</li>
+        <li>다음 분기 anchor 후보 재선정</li>
+        <li>Zettelkasten 영구노트 카운트 (분기 6~12건 목표)</li>
+      </ul>
+    </div>
+
+    <div class="card bg-white p-6 rounded-xl border">
+      <h3 class="font-bold text-lg mb-3">🎯 연간 — 1일</h3>
+      <ul class="space-y-2 text-sm list-disc list-inside text-slate-600">
+        <li>10-timeline의 연 노트 (2025-FY) 작성</li>
+        <li>매출·세금·자산 KPI 종합</li>
+        <li>schema 진화 — Object Type 추가/통합 결정</li>
+        <li>Ontology vault 백업 zip (수동 또는 스크립트)</li>
+        <li>다음 연도 P-단계 로드맵 작성</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== OBSIDIAN ==================== -->
+<section id="obsidian" class="anchor">
+  <h2 class="text-3xl font-bold mb-6">🟦 옵시디언 활용 30+</h2>
+  <p class="text-slate-600 mb-6">옵시디언이 가장 잘하는 영역: 시각적 탐색, 빠른 점프, 직관적 작성. 모든 시나리오는 Ontology 또는 Zettelkasten 볼트에서 작동합니다.</p>
+
+  <div class="space-y-4">
+
+    <!-- 옵시디언 시나리오 1 -->
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">1. 그래프뷰 1depth 사전 조사 — "이 인물과 누가 연결됐지?"</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">3분</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>언제</strong>: 미팅 30분 전 사전 점검</div>
+        <div>📌 <strong>방법</strong>: 인물 노트 클릭 → 우측 패널 → 로컬 그래프뷰 → depth 1로 설정 → 직접 연결만 표시</div>
+        <div>📌 <strong>응용</strong>: depth 2로 올리면 "친구의 친구" — 인맥 확장 후보 발견</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">2. Backlinks로 역추적 — "이 케이스 어디서 언급했지?"</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">10초</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>언제</strong>: "조아호텔 매각 검토 어떤 메일에서 처음 나왔지?"</div>
+        <div>📌 <strong>방법</strong>: <code>asset-joa-hotel</code> 노트 열기 → 우측 Backlinks 패널 → 모든 역참조 자동 나열</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">3. Quick Switcher 1초 점프 — "그 노트 어디였지?"</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">1초</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>방법</strong>: <kbd>Ctrl+O</kbd> → 일부 단어 입력 → 모든 vault 일치 노트 표시 → Enter</div>
+        <div>📌 <strong>고급</strong>: <kbd>Ctrl+Shift+O</kbd> 으로 새 창에서 열기</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">4. Command Palette로 모든 기능 호출</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">2초</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>방법</strong>: <kbd>Ctrl+P</kbd> → "그래프", "데일리노트", "템플릿" 등 한글로 검색</div>
+        <div>📌 <strong>팁</strong>: 자주 쓰는 명령은 <code>설정 → 단축키</code> 에서 단축키 부여</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">5. Dataview 동적 대시보드 — 진행 케이스 자동 목록</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">5분 셋업</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>방법</strong>: Community plugin "Dataview" 설치 → 새 노트에 다음 코드블록</div>
+        <pre>```dataview
+TABLE status, deadline, owner
+FROM "02-cases"
+WHERE status = "in_progress"
+SORT deadline ASC
+```</pre>
+        <div>📌 <strong>응용</strong>: frontmatter 변경 시 자동 갱신. SQL 식 강력함.</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">6. Excalidraw 손그림 다이어그램</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">15분</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>언제</strong>: 케이스의 이해관계자 구조, 자산 흐름, 법무 관계도</div>
+        <div>📌 <strong>방법</strong>: Community plugin "Excalidraw" 설치 → <code>Cmd+P → Create new Excalidraw drawing</code></div>
+        <div>📌 <strong>강점</strong>: 텍스트로 표현 못 하는 공간적 관계 시각화</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">7. Templater로 frontmatter 자동 입력</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">3초</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>예시</strong>: 새 인물 노트 생성 시 <code>person_id</code>, <code>created</code>, <code>last_contact</code> 자동</div>
+        <div>📌 <strong>방법</strong>: Templater 설치 → <code>_meta/templates/Person.md</code> 작성 → 단축키 <kbd>Cmd+T</kbd> 로 삽입</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">8. Tag Wrangler로 태그 일괄 변경</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">5초</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>방법</strong>: Community plugin "Tag Wrangler" → 태그 우클릭 → Rename</div>
+        <div>📌 <strong>예시</strong>: <code>#urgent</code> → <code>#priority/high</code> 일괄 변경</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">9. Periodic Notes로 주간/월간 노트 자동 생성</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">자동</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>방법</strong>: Periodic Notes 설치 → Settings에서 weekly/monthly 활성화</div>
+        <div>📌 <strong>경로</strong>: <code>10-timeline/2026-W18.md</code>, <code>10-timeline/2026-05.md</code> 자동</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">10. Calendar 위젯으로 데일리 점프</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">1초</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>방법</strong>: Calendar 플러그인 → 우측 사이드바 달력 → 날짜 클릭 = 데일리노트 점프</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">11. Outline 패널로 헤딩 점프</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">1초</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>언제</strong>: 긴 노트(예: <code>doc-daeryuk-strategy-v2.md</code>)에서 특정 섹션</div>
+        <div>📌 <strong>방법</strong>: 우측 Outline 패널 → H2~H4 헤딩 트리 → 클릭으로 점프</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">12. 다중 분할창으로 비교</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">즉시</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>방법</strong>: <kbd>Ctrl+클릭</kbd> = 새 분할창에 열기 / <kbd>Ctrl+Alt+드래그</kbd> = 분할창 위치 조정</div>
+        <div>📌 <strong>응용</strong>: 좌측 케이스 노트 + 우측 인물 노트 동시 보기</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">13. Bookmarks로 자주 보는 MOC 핀 고정</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">자주</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>방법</strong>: 노트 우클릭 → Bookmark → 좌측 사이드바 ⭐ 패널에 고정</div>
+        <div>📌 <strong>추천 핀</strong>: MOC-people, MOC-cases, MOC-skills, MOC-Ontology-운영-12원리</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">14. Search → Filter로 frontmatter 쿼리</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">10초</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>방법</strong>: <kbd>Ctrl+Shift+F</kbd> → <code>tag:#vip path:01-people line:(status:active)</code></div>
+        <div>📌 <strong>응용</strong>: <code>file:(.md) -file:("draft")</code> 같은 부정 검색도 가능</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">15. Hover Preview로 노트 미리보기</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">즉시</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>방법</strong>: 위키링크 위에 마우스 + <kbd>Ctrl</kbd> 누르고 호버 → 팝업 미리보기</div>
+        <div>📌 <strong>응용</strong>: 클릭 안 하고 본문만 슬쩍 확인</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">16. Properties 패널로 frontmatter 편집</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">UI 편집</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>방법</strong>: 노트 상단의 Properties 영역 → UI로 직접 추가/수정</div>
+        <div>📌 <strong>강점</strong>: YAML 문법 몰라도 frontmatter 갱신 가능</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">17. Canvas로 마인드맵 시각화</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">15분</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>방법</strong>: <kbd>Ctrl+P</kbd> → "Create new canvas" → 노트들을 드래그해서 화이트보드 구성</div>
+        <div>📌 <strong>응용</strong>: 분기 회고, 케이스 brainstorming</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">18. Auto-link Wikilinks로 동시에 여러 링크 생성</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">단축</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>방법</strong>: 본문에 <code>[[</code> 입력 → 자동완성 드롭다운 → 화살표로 선택 → Enter</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">19. 모바일 옵시디언 동기화</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">설치</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>방법</strong>: 유료 Obsidian Sync ($4/월) 또는 무료 Remotely Save (OneDrive 연동)</div>
+        <div>📌 <strong>주의</strong>: <code>_meta/sensitive-mapping/</code> 같은 민감 폴더는 동기화 제외</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">20. URL Scheme으로 외부에서 점프</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">고급</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>예시</strong>: <code>obsidian://open?vault=Ontology&amp;file=01-people%2Fkim-dk</code></div>
+        <div>📌 <strong>응용</strong>: 캘린더 이벤트 description에 URL 넣어두면 미팅 시작 시 1클릭 진입</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">21. Bases 플러그인으로 SQL 식 노트 DB</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">고급</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>방법</strong>: 1.7+ 내장 Bases 활성화 → frontmatter 기반 정렬·필터·집계 테이블</div>
+        <div>📌 <strong>Dataview와의 차이</strong>: UI 기반, 코드 작성 없이 GUI 조작</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">22. Block Reference로 본문 일부 인용</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">고급</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>방법</strong>: 인용할 블록 끝에 <code>^block-id</code> 표기 → 다른 노트에서 <code>![[노트#^block-id]]</code></div>
+        <div>📌 <strong>응용</strong>: schema 정의 1줄을 여러 케이스에서 반복 인용</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">23. Embeds로 노트 일부 삽입</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">즉시</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>방법</strong>: <code>![[다른노트]]</code> = 본문 전체 / <code>![[다른노트#헤딩]]</code> = 헤딩 섹션만</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">24. Slash Commands</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">즉시</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>방법</strong>: 본문에서 <code>/</code> 입력 → 표·체크리스트·코드블록 즉시 삽입</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">25. 색상 그룹으로 그래프뷰 의미화</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">시각</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>방법</strong>: 그래프뷰 → 우측 필터 → 그룹 → 새 그룹 → <code>path:01-people</code> + 색상</div>
+        <div>📌 <strong>현재 적용 중</strong>: 9개 path 기반 그룹 (path:01-people 파랑, path:02-cases 빨강 등)</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">26. Workspace로 작업 모드 저장</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">전환</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>방법</strong>: 코어 플러그인 "Workspace" 활성화 → 현재 패널 배치 저장 → 모드 전환 1초</div>
+        <div>📌 <strong>응용</strong>: "미팅 모드"(인물+케이스), "작성 모드"(에디터+미리보기), "검토 모드"(그래프+검색)</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">27. CSS Snippets으로 외관 커스터마이징</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">고급</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>방법</strong>: 설정 → Appearance → CSS snippets → <code>.obsidian/snippets/foo.css</code> 작성</div>
+        <div>📌 <strong>응용</strong>: VIP 인물 노트 배경 노란색, 위험 케이스 빨간 보더</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">28. 핫키 체이닝 — 자주 쓰는 워크플로우 자동화</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">설정</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>예시</strong>: <kbd>Cmd+1</kbd> = MOC-people 점프 / <kbd>Cmd+2</kbd> = MOC-cases / <kbd>Cmd+G</kbd> = 그래프뷰 토글</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">29. 옵시디언 모바일 캡처</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">이동중</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>방법</strong>: 모바일 옵시디언 → Quick capture → <code>0 Inbox</code> 자동 저장 → 동기화로 PC 옮김</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">30. 두 볼트 동시 실행</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">생산성</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>방법</strong>: <code>obsidian.exe</code> 두 번 실행 → 각각 다른 vault 열기 → 좌·우 모니터 활용</div>
+        <div>📌 <strong>응용</strong>: 좌측 Ontology(Facts) + 우측 Zettelkasten(Concepts)</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">31. Vault 통째로 검색 — 두 볼트 횡단</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">고급</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>방법</strong>: Omnisearch 플러그인 → 한글 검색 정확도 ↑ → 한 키워드로 vault 전체 hit</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card obs bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">32. 다크모드 / 라이트모드 자동 전환</h4>
+        <span class="badge-obs px-2 py-1 rounded text-xs">시각</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>방법</strong>: 설정 → Appearance → Base color scheme → "Adapt to system"</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== CLAUDE CODE ==================== -->
+<section id="claude-code" class="anchor">
+  <h2 class="text-3xl font-bold mb-6">🟧 클로드 코드 활용 30+</h2>
+  <p class="text-slate-600 mb-6">대량 일괄 작업, 외부 데이터 수집, HTML 보고서 자동 생성에 압도적. 21개 사전 등록 스킬 + 자유 프롬프트.</p>
+
+  <div class="space-y-4">
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">1. <code>/morning</code> — 모닝 대시보드 자동 생성</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">2분</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>출력</strong>: 오늘 일정 + 단절위험 인물 + 활성 케이스 + 마일스톤 → HTML 1장</div>
+        <div>📌 <strong>호출</strong>: <code>/morning</code> 입력 → 허브에 자동 반영</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">2. <code>/client {회사명}</code> — 고객사 원샷 브리핑</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">3분</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>출력</strong>: A4 1장 HTML — 회사 개요, 핵심 인물, 과거 거래, 리스크</div>
+        <div>📌 <strong>응용</strong>: 미팅 5분 전 호출 → 인쇄 후 입장</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">3. <code>/welcome</code> — 신규 고객사 사전 인텔리전스</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">5분</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>출력</strong>: 시장·경쟁사 분석, 결정자 정보, 첫 미팅 의제 제안</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">4. <code>/memo</code> — 상담메모 자동 정리</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">2분</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>출력</strong>: <code>_inbox/</code> 의 raw 메모 → Google Docs + Calendar + 옵시디언 정식 노트로 분배</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">5. <code>/marketing-report</code> — 고객 마케팅 보고서</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">10분</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>출력</strong>: 13섹션 HTML + Word 문서 (시장·상권·온오프라인 마케팅 통합)</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">6. <code>/bid-proposal</code> — 입찰 제안서 작성</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">2~3시간</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>출력</strong>: PowerPoint + 20분 발표 스크립트</div>
+        <div>📌 <strong>적용</strong>: 정부/지자체/조직위/민간 박람회 등 모든 입찰</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">7. <code>/spacerock-proposal</code> — 스페이스락 전용 제안서</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">2시간</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>출력</strong>: 스페이스락(텐트·오버레이) 입찰 멀티에이전트 제안서</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">8. <code>/rent</code> — 렌탈 영업 인텔리전스</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">5분</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>출력</strong>: 나라장터·G2B 텐트/임시구조물 입찰 자동 수집·분석·이메일</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">9. <code>/radar</code> — 공고 레이더</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">자동</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>출력</strong>: Top 5 입찰 공고 → Gmail 발송 + 허브 반영</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">10. <code>/mice-marketing</code> — MICE 마케팅 인텔리전스</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">15분</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>출력</strong>: 25개+ 글로벌 기관 + Gmail 뉴스레터 → 일간/주간 MICE 보고서 HTML</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">11. <code>/10-network</code> — 인맥 보고서</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">10분</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>출력</strong>: SNS 교류 패턴 + 단절위험 + 회복 우선순위 Top 3</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">12. <code>/weekly-report</code> — 주간 분석 보고서</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">10분</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>출력</strong>: 지난주 케이스·매출·결정 + 10개 사이트 크롤링한 다음주 일정</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">13. <code>/j-plane</code> — 아들 종운 일정 자동화</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">자동</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>출력</strong>: Word 문서로 일/주/월 일정표 → 3개 이메일 자동 발송</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">14. <code>/home-budget</code> — AI 가계부</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">5분</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>출력</strong>: 카드내역·은행내역 PDF/CSV → 표준화된 엑셀 가계부 + 패턴 분석</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">15. <code>/wealth-intelligence</code> — 자산·세무</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">10분</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>출력</strong>: 양도세·증여세·종부세 절세 시뮬레이션, ISA·연금 전략</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">16. <code>/tax</code> — 정밀 세금 계산</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">5분</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>출력</strong>: 2026년 한국 세법 기준 양도세·소득세·종부세 단계별 계산</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">17. <code>/real-estate-hotel-ops</code> — 조아호텔 전용</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">3분</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>출력</strong>: KPI(RevPAR/ADR/OCC) + Cap Rate 평가 + 매각 시뮬레이션</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">18. <code>/dark-factory</code> — 대륙 무인공장</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">대형</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>출력</strong>: 영업~품질~출하 전 공정 통합 자동화 솔루션 패키지</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">19. <code>/stock</code> — 주식 추천</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">분석</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>목표</strong>: 5영업일 내 수익율 20% (확정 보장 아님)</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">20. <code>/metabolic-coach</code> — 건강 코치</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">5분</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>출력</strong>: 식단·운동·수면·혈당 통합 분석 + 맞춤 전략</div>
+        <div class="text-xs text-slate-400">⚠️ 의학적 진단 아님 — 건강 정보 제공 목적</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">21. <code>/life-concierge</code> — AI 집사</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">즉시</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>출력</strong>: 정부24 민원·여행 준비·쇼핑 추천 등 막막한 일을 즉시 행동안으로</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">22. <code>/my-life</code> — 인생 2막 가이드</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">철학</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>출력</strong>: 60+ 라이프 — 여행·취미·건강·재테크·시·노래·철학</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">23. <code>/3d-script</code> — 영상 편집 스크립트</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">10분</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>출력</strong>: 씬별 타임코드·카메라·BGM 추천 → 인터랙티브 웹앱</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">24. <code>/game-coding</code> — UE5 FPS 게임 개발</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">대형</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>출력</strong>: Blueprint + C++ 코드, 캐릭터·무기·AI 시스템</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">25. <code>/fantasy-game</code> — 흑범준 한국풍 판타지</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">대형</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>출력</strong>: 흑호랑이 vs 황호랑이 정령 대결 액션 게임 코드+세계관</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">26. <code>/1skill-leader</code> — 통합 스킬 오케스트레이터</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">메타</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>역할</strong>: 사용자 메시지 분석 → 관련 스킬 자동 조합·실행 + 일정 기반 미팅 대상 자동 식별</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">27. <code>/vip</code> — 행정사 본업</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">법무</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>역할</strong>: 행정사법 기반 인허가·등록·민원 업무</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">28. 자유 프롬프트 — frontmatter 일괄 수정</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">사용자정의</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>예시 프롬프트</strong>: "<code>02-cases/</code> 의 모든 status:in_progress 노트에 <code>deadline: TBD</code> 필드 추가"</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">29. 자유 프롬프트 — 정합성 검사</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">진단</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>예시</strong>: "고립 노트 + frontmatter 미보유 + schema 위반 노트 전체 진단해줘"</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">30. PDF Tools MCP — PDF 처리</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">파일</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>예시</strong>: "이 PDF 50페이지를 10페이지씩 나눠서 5개로 split"</div>
+        <div>📌 <strong>또</strong>: PDF 표 추출 → CSV → 가계부 자동 import</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">31. Pipedream MCP — Google·Notion·Airtable 허브</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">통합</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>예시</strong>: "Notion DB의 고객 리스트를 Google Sheets에 동기화"</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">32. KIPRIS MCP — 특허 검색</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">조사</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>예시</strong>: "전기 차단기 분야 최근 5년 한국 특허 Top 20 정리"</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">33. OpenDART MCP — 기업 공시</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">조사</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>예시</strong>: "신한금융그룹 최근 분기 주요 공시 + 매출·이익 추이"</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">34. 법제처 체인 MCP — 법령 검색·인용</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">법무</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>예시</strong>: "행정사법 제2조 + 관련 시행령 + 최근 판례 정리"</div>
+      </div>
+    </div>
+
+    <div class="card scenario-card cc bg-white p-5 rounded-xl">
+      <div class="flex items-start justify-between mb-2">
+        <h4 class="font-bold">35. KakaoMap + Saramin MCP</h4>
+        <span class="badge-cc px-2 py-1 rounded text-xs">로컬</span>
+      </div>
+      <div class="text-sm text-slate-600 space-y-1">
+        <div>📌 <strong>예시</strong>: "오창산단 반경 5km 내 전기·전자 부품 제조사 30곳 + 채용 공고"</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== SCENARIOS ==================== -->
+<section id="scenarios" class="anchor">
+  <h2 class="text-3xl font-bold mb-6">🤝 협업 시나리오 15+ — 두 도구의 시너지</h2>
+
+  <div class="space-y-4">
+
+    <div class="card scenario-card both bg-white p-5 rounded-xl">
+      <h4 class="font-bold mb-2">A. 신규 고객 온보딩 — 30분</h4>
+      <ol class="text-sm space-y-1 list-decimal list-inside text-slate-600">
+        <li><span class="badge-cc px-2 py-0.5 rounded text-xs mr-2">CC</span><code>/welcome</code> 으로 사전 인텔리전스 + HTML 브리핑</li>
+        <li><span class="badge-obs px-2 py-0.5 rounded text-xs mr-2">OBS</span><code>01-people/</code> 인물 노트 신설 + frontmatter</li>
+        <li><span class="badge-obs px-2 py-0.5 rounded text-xs mr-2">OBS</span><code>02-cases/</code> 케이스 노드 신설 → 양방향 링크</li>
+        <li><span class="badge-cc px-2 py-0.5 rounded text-xs mr-2">CC</span>첫 미팅 후 통화 녹취 자동 텍스트화</li>
+      </ol>
+    </div>
+
+    <div class="card scenario-card both bg-white p-5 rounded-xl">
+      <h4 class="font-bold mb-2">B. 입찰 제안서 작성 — 3~7일</h4>
+      <ol class="text-sm space-y-1 list-decimal list-inside text-slate-600">
+        <li><span class="badge-obs px-2 py-0.5 rounded text-xs mr-2">OBS</span>Zettelkasten 12원리 (입찰 퀄리티 3요소, 가격 3단 사다리) 열기</li>
+        <li><span class="badge-cc px-2 py-0.5 rounded text-xs mr-2">CC</span><code>/spacerock-proposal</code> 또는 <code>/bid-proposal</code> 으로 RFP 분석 + 초안</li>
+        <li><span class="badge-obs px-2 py-0.5 rounded text-xs mr-2">OBS</span>좌·우 모니터에 두 볼트 동시 → 검토</li>
+        <li><span class="badge-cc px-2 py-0.5 rounded text-xs mr-2">CC</span>PowerPoint 변환 + 발표 스크립트</li>
+      </ol>
+    </div>
+
+    <div class="card scenario-card both bg-white p-5 rounded-xl">
+      <h4 class="font-bold mb-2">C. 매월 결산 — 2시간</h4>
+      <ol class="text-sm space-y-1 list-decimal list-inside text-slate-600">
+        <li><span class="badge-cc px-2 py-0.5 rounded text-xs mr-2">CC</span><code>/home-budget</code> + <code>/wealth-intelligence</code> 로 월간 가계부·자산 집계</li>
+        <li><span class="badge-obs px-2 py-0.5 rounded text-xs mr-2">OBS</span><code>09-money/</code> Money 노드들 frontmatter 검토 (amount_krw 빈 값 보강)</li>
+        <li><span class="badge-cc px-2 py-0.5 rounded text-xs mr-2">CC</span>정합성 검사 → 진단 보고서</li>
+        <li><span class="badge-obs px-2 py-0.5 rounded text-xs mr-2">OBS</span>그래프뷰로 한 달 변화 시각 확인</li>
+      </ol>
+    </div>
+
+    <div class="card scenario-card both bg-white p-5 rounded-xl">
+      <h4 class="font-bold mb-2">D. 회장님 보고 — 매주 금요일 오후 30분</h4>
+      <ol class="text-sm space-y-1 list-decimal list-inside text-slate-600">
+        <li><span class="badge-cc px-2 py-0.5 rounded text-xs mr-2">CC</span>"지난 7일 daeryuk 관련 이벤트 모아 회장님 브리핑 HTML 1장"</li>
+        <li><span class="badge-obs px-2 py-0.5 rounded text-xs mr-2">OBS</span>출력 보고서를 옵시디언 미리보기로 검수</li>
+        <li><span class="badge-cc px-2 py-0.5 rounded text-xs mr-2">CC</span>Gmail 발송 + 인쇄용 PDF 변환</li>
+      </ol>
+    </div>
+
+    <div class="card scenario-card both bg-white p-5 rounded-xl">
+      <h4 class="font-bold mb-2">E. 부동산 매각 검토 — 1주</h4>
+      <ol class="text-sm space-y-1 list-decimal list-inside text-slate-600">
+        <li><span class="badge-cc px-2 py-0.5 rounded text-xs mr-2">CC</span><code>/real-estate-hotel-ops</code> KPI + Cap Rate 분석</li>
+        <li><span class="badge-obs px-2 py-0.5 rounded text-xs mr-2">OBS</span>Zettelkasten <code>원리-Cap-Rate-의사결정-Trigger</code> 참조</li>
+        <li><span class="badge-cc px-2 py-0.5 rounded text-xs mr-2">CC</span><code>/wealth-intelligence</code> 양도세 시뮬레이션</li>
+        <li><span class="badge-obs px-2 py-0.5 rounded text-xs mr-2">OBS</span><code>08-decisions/</code> 결정 노트 작성</li>
+      </ol>
+    </div>
+
+    <div class="card scenario-card both bg-white p-5 rounded-xl">
+      <h4 class="font-bold mb-2">F. 인맥 회복 캠페인 — 매주 일요일</h4>
+      <ol class="text-sm space-y-1 list-decimal list-inside text-slate-600">
+        <li><span class="badge-cc px-2 py-0.5 rounded text-xs mr-2">CC</span><code>/10-network</code> → 단절위험 6명 추출</li>
+        <li><span class="badge-obs px-2 py-0.5 rounded text-xs mr-2">OBS</span>그래프뷰에서 그룹 색상 확인 (회색 = 단절)</li>
+        <li><span class="badge-obs px-2 py-0.5 rounded text-xs mr-2">OBS</span>Top 3 선정 → <code>_inbox/</code> "이번 주 연락 대상" 메모</li>
+        <li><span class="badge-cc px-2 py-0.5 rounded text-xs mr-2">CC</span>각 인물별 마지막 컨텍스트 자동 요약 (Gmail + 옵시디언 통합)</li>
+      </ol>
+    </div>
+
+    <div class="card scenario-card both bg-white p-5 rounded-xl">
+      <h4 class="font-bold mb-2">G. 행사 입찰 → 수주 → 운영 (전체 라이프사이클)</h4>
+      <ol class="text-sm space-y-1 list-decimal list-inside text-slate-600">
+        <li><span class="badge-cc px-2 py-0.5 rounded text-xs mr-2">CC</span><code>/radar</code> 또는 <code>/rent</code> 공고 캡처</li>
+        <li><span class="badge-cc px-2 py-0.5 rounded text-xs mr-2">CC</span><code>/spacerock-proposal</code> 제안서</li>
+        <li><span class="badge-obs px-2 py-0.5 rounded text-xs mr-2">OBS</span>당선 시 <code>02-cases/</code> 케이스 신설</li>
+        <li><span class="badge-cc px-2 py-0.5 rounded text-xs mr-2">CC</span>운영 중 매주 진척 보고서 자동</li>
+        <li><span class="badge-obs px-2 py-0.5 rounded text-xs mr-2">OBS</span>완료 후 case status: closed → 자동 회고</li>
+      </ol>
+    </div>
+
+    <div class="card scenario-card both bg-white p-5 rounded-xl">
+      <h4 class="font-bold mb-2">H. 학습 → 영구노트 승격 — 격주 1회</h4>
+      <ol class="text-sm space-y-1 list-decimal list-inside text-slate-600">
+        <li><span class="badge-obs px-2 py-0.5 rounded text-xs mr-2">OBS</span>Zettelkasten <code>0 Inbox</code> 의 raw 노트 확인</li>
+        <li><span class="badge-obs px-2 py-0.5 rounded text-xs mr-2">OBS</span>가장 통찰 깊은 1건 선정 → 본인 언어로 재작성</li>
+        <li><span class="badge-obs px-2 py-0.5 rounded text-xs mr-2">OBS</span><code>2 Permanent</code> 로 이동 + 다른 영구노트와 wikilink</li>
+        <li><span class="badge-obs px-2 py-0.5 rounded text-xs mr-2">OBS</span>Master MOC <code>MOC-Ontology-운영-12원리</code> 에 추가</li>
+      </ol>
+    </div>
+
+    <div class="card scenario-card both bg-white p-5 rounded-xl">
+      <h4 class="font-bold mb-2">I. 가족 일정 관리 — 매일 자동</h4>
+      <ol class="text-sm space-y-1 list-decimal list-inside text-slate-600">
+        <li><span class="badge-hub px-2 py-0.5 rounded text-xs mr-2">HUB</span>매일 06:00 <code>BSJ-AI-HUB-JPlane</code> 자동</li>
+        <li><span class="badge-cc px-2 py-0.5 rounded text-xs mr-2">CC</span>watcher가 큐 처리 → Word 문서 + 3개 이메일 발송</li>
+        <li><span class="badge-obs px-2 py-0.5 rounded text-xs mr-2">OBS</span>가족 폴더(family) 노트 자동 갱신</li>
+      </ol>
+    </div>
+
+    <div class="card scenario-card both bg-white p-5 rounded-xl">
+      <h4 class="font-bold mb-2">J. 데이터 백업 — 매월 1일</h4>
+      <ol class="text-sm space-y-1 list-decimal list-inside text-slate-600">
+        <li><span class="badge-cc px-2 py-0.5 rounded text-xs mr-2">CC</span>"<code>Ontology/</code> 통째로 zip + 타임스탬프 → <code>_meta/backup/</code>"</li>
+        <li><span class="badge-cc px-2 py-0.5 rounded text-xs mr-2">CC</span>Google Drive 추가 업로드</li>
+        <li><span class="badge-obs px-2 py-0.5 rounded text-xs mr-2">OBS</span>백업 완료 노트 <code>_meta/build-log.md</code> 추가</li>
+      </ol>
+    </div>
+
+    <div class="card scenario-card both bg-white p-5 rounded-xl">
+      <h4 class="font-bold mb-2">K. 통화 녹취 → 케이스 노트</h4>
+      <ol class="text-sm space-y-1 list-decimal list-inside text-slate-600">
+        <li><span class="badge-hub px-2 py-0.5 rounded text-xs mr-2">HUB</span>스마트폰 통화 녹음 → 노트북 OneDrive로 자동 동기화</li>
+        <li><span class="badge-cc px-2 py-0.5 rounded text-xs mr-2">CC</span>"Whisper로 텍스트 변환 + 핵심 결정·다음액션·금액 추출"</li>
+        <li><span class="badge-obs px-2 py-0.5 rounded text-xs mr-2">OBS</span>해당 케이스 노트에 본문 append + frontmatter <code>last_contact</code> 갱신</li>
+      </ol>
+    </div>
+
+    <div class="card scenario-card both bg-white p-5 rounded-xl">
+      <h4 class="font-bold mb-2">L. 명함 → 인물 노드</h4>
+      <ol class="text-sm space-y-1 list-decimal list-inside text-slate-600">
+        <li><span class="badge-hub px-2 py-0.5 rounded text-xs mr-2">HUB</span>명함 사진 → Capture file 모드</li>
+        <li><span class="badge-cc px-2 py-0.5 rounded text-xs mr-2">CC</span>"이 이미지 OCR → 인물 노드 schema에 맞춰 frontmatter 작성"</li>
+        <li><span class="badge-obs px-2 py-0.5 rounded text-xs mr-2">OBS</span><code>01-people/</code> 자동 생성 → 그래프뷰에서 즉시 노드 등장</li>
+      </ol>
+    </div>
+
+    <div class="card scenario-card both bg-white p-5 rounded-xl">
+      <h4 class="font-bold mb-2">M. 카드 명세서 → Money 노드 30건</h4>
+      <ol class="text-sm space-y-1 list-decimal list-inside text-slate-600">
+        <li><span class="badge-cc px-2 py-0.5 rounded text-xs mr-2">CC</span>"신한카드 4월 PDF 명세서 분석 → 거래별 Money 노드 자동 생성 (mask: 카드번호 끝 4자리)"</li>
+        <li><span class="badge-obs px-2 py-0.5 rounded text-xs mr-2">OBS</span>Dataview 대시보드에서 카테고리별 합계 자동</li>
+      </ol>
+    </div>
+
+    <div class="card scenario-card both bg-white p-5 rounded-xl">
+      <h4 class="font-bold mb-2">N. 캘린더 → 옵시디언 Event 노드</h4>
+      <ol class="text-sm space-y-1 list-decimal list-inside text-slate-600">
+        <li><span class="badge-cc px-2 py-0.5 rounded text-xs mr-2">CC</span>Google Calendar API → 다음 7일 이벤트 추출</li>
+        <li><span class="badge-cc px-2 py-0.5 rounded text-xs mr-2">CC</span>schema에 맞춰 <code>05-events/</code> 노드 7개 자동 생성</li>
+        <li><span class="badge-obs px-2 py-0.5 rounded text-xs mr-2">OBS</span>참석자(attendees) wikilink로 인물 자동 연결</li>
+      </ol>
+    </div>
+
+    <div class="card scenario-card both bg-white p-5 rounded-xl">
+      <h4 class="font-bold mb-2">O. PDF 문서 → 다중 노드</h4>
+      <ol class="text-sm space-y-1 list-decimal list-inside text-slate-600">
+        <li><span class="badge-cc px-2 py-0.5 rounded text-xs mr-2">CC</span>"이 50페이지 PDF 분석 → 문서 노드 1개 + 등장 인물 5명 + 결정 3개 + 금액 2건 자동 추출"</li>
+        <li><span class="badge-obs px-2 py-0.5 rounded text-xs mr-2">OBS</span>그래프뷰에서 PDF 1건이 11개 노드로 폭발하는 모습 확인</li>
+      </ol>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== ZETTELKASTEN ==================== -->
+<section id="zettelkasten" class="anchor">
+  <h2 class="text-3xl font-bold mb-6">💡 Zettelkasten 사고법</h2>
+
+  <div class="grid md:grid-cols-2 gap-6">
+    <div class="bg-white p-6 rounded-xl border">
+      <h3 class="font-bold mb-3">🌱 Zettelkasten의 4가지 메모 유형</h3>
+      <table class="w-full text-sm">
+        <thead><tr class="bg-slate-100"><th class="p-2 text-left">유형</th><th class="p-2 text-left">위치</th><th class="p-2 text-left">목적</th></tr></thead>
+        <tbody>
+          <tr class="border-t"><td class="p-2">Fleeting</td><td class="p-2"><code>0 Inbox</code></td><td class="p-2">즉시 캡처</td></tr>
+          <tr class="border-t"><td class="p-2">Literature</td><td class="p-2"><code>1 Literature</code></td><td class="p-2">외부 자료 요약</td></tr>
+          <tr class="border-t"><td class="p-2">Permanent</td><td class="p-2"><code>2 Permanent</code></td><td class="p-2">⭐ 1노트 1아이디어 영구</td></tr>
+          <tr class="border-t"><td class="p-2">Project</td><td class="p-2"><code>3 Project</code></td><td class="p-2">현재 진행 작업</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bg-white p-6 rounded-xl border">
+      <h3 class="font-bold mb-3">📜 핵심 규칙 4가지</h3>
+      <ol class="text-sm space-y-2 list-decimal list-inside text-slate-700">
+        <li><strong>1노트 = 1아이디어</strong> — 분리 가능하면 분리</li>
+        <li><strong>본인 언어로 작성</strong> — 복사·붙여넣기 금지</li>
+        <li><strong>링크로 연결</strong> — <code>[[다른노트]]</code> 가 핵심</li>
+        <li><strong>정기 Inbox 비우기</strong> — 격주 1건 영구 승격 또는 삭제</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="mt-6 bg-indigo-50 p-6 rounded-xl border-l-4 border-indigo-500">
+    <h3 class="font-bold mb-3">🌟 이미 시드된 12원리 (운영 인텔리전스 → 영구화)</h3>
+    <div class="grid md:grid-cols-2 gap-2 text-sm">
+      <ol class="space-y-1 list-decimal list-inside text-slate-700">
+        <li>4축 멀티허브 설계</li>
+        <li>사실(Facts)과 개념(Concepts) 분리</li>
+        <li>Object Type Tier 위계 (hub/spoke/leaf)</li>
+        <li>민감정보 마스킹 정책</li>
+        <li>행정사 수임 판단 3단계 필터</li>
+        <li>가격 결정 3단 사다리</li>
+      </ol>
+      <ol class="space-y-1 list-decimal list-inside text-slate-700" start="7">
+        <li>입찰 제안서 퀄리티 3요소</li>
+        <li>Cap Rate 의사결정 Trigger</li>
+        <li>인맥 관계 4단계 온도</li>
+        <li>마이스 마케팅 깔때기 5단계</li>
+        <li>AI 스킬과 행정사 업무 매핑</li>
+        <li>(메타) 12원리 자체 회고</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== HUB ==================== -->
+<section id="hub" class="anchor">
+  <h2 class="text-3xl font-bold mb-6">🖥 BSJ AI HUB 활용</h2>
+
+  <div class="grid md:grid-cols-2 gap-4 mb-6">
+    <div class="bg-white p-5 rounded-xl border">
+      <h3 class="font-bold mb-2">🎯 4가지 역할</h3>
+      <table class="w-full text-sm">
+        <tr><td class="p-2">🖥 모니터</td><td class="p-2">9패널 KPI</td></tr>
+        <tr><td class="p-2">⚡ 스킬 허브</td><td class="p-2">21 스킬 런처</td></tr>
+        <tr><td class="p-2">📥 캡처</td><td class="p-2">텍스트·음성·파일</td></tr>
+        <tr><td class="p-2">🔍 결과 뷰어</td><td class="p-2">iframe 통합</td></tr>
+      </table>
+    </div>
+    <div class="bg-white p-5 rounded-xl border">
+      <h3 class="font-bold mb-2">⚡ 자동화 5종 (작업 스케줄러)</h3>
+      <ul class="text-sm space-y-1">
+        <li>• <code>Build</code> — 매일 06:00 + 30분 주기</li>
+        <li>• <code>JPlane</code> — 매일 06:00</li>
+        <li>• <code>Morning</code> — 매일 07:10</li>
+        <li>• <code>WeeklyReport</code> — 매주 일 09:00</li>
+        <li>• <code>10Network</code> — 매주 일 09:30</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="bg-white p-6 rounded-xl border">
+    <h3 class="font-bold mb-3">🚀 6 시나리오 활용 가이드</h3>
+    <div class="grid md:grid-cols-2 gap-3 text-sm">
+      <div class="p-3 bg-orange-50 rounded">📍 <strong>아침 1분 루틴</strong> — KPI 9패널 좌→우 스캔</div>
+      <div class="p-3 bg-orange-50 rounded">📍 <strong>고객 미팅 5분 brief</strong> — 캡처 → /client → iframe</div>
+      <div class="p-3 bg-orange-50 rounded">📍 <strong>3가지 캡처 모드</strong> — 텍스트(5초) / 음성(10초) / 파일(15초)</div>
+      <div class="p-3 bg-orange-50 rounded">📍 <strong>저녁 inbox 정리</strong> — 5건 검토 → 정식 노드</div>
+      <div class="p-3 bg-orange-50 rounded">📍 <strong>Tier 2 스킬 실행</strong> — 좌측 [▶ Run] → 큐 watcher 자동 처리</div>
+      <div class="p-3 bg-orange-50 rounded">📍 <strong>주간 정기 점검</strong> — 일요일 09:30 자동</div>
+    </div>
+  </div>
+
+  <div class="mt-4 p-4 bg-green-50 rounded border-l-4 border-green-500">
+    <p class="text-sm"><strong>✨ 큐 Watcher 활성화 (2026-05-03)</strong>: <code>Ontology/_queue/</code> 의 큐 파일이 watcher에 의해 자동 감지·처리되어 <code>skill-outputs/</code> 에 HTML 결과 저장. 더 이상 수동 처리 불필요.</p>
+  </div>
+</section>
+
+<!-- ==================== SHORTCUTS ==================== -->
+<section id="shortcuts" class="anchor">
+  <h2 class="text-3xl font-bold mb-6">⌨ 단축키 레퍼런스</h2>
+
+  <div class="grid md:grid-cols-2 gap-6">
+    <div class="bg-white p-5 rounded-xl border">
+      <h3 class="font-bold mb-3 text-purple-700">🟦 옵시디언</h3>
+      <table class="w-full text-sm">
+        <tbody>
+          <tr><td class="p-1.5"><kbd>Ctrl+O</kbd></td><td class="p-1.5">Quick Switcher (노트 점프)</td></tr>
+          <tr><td class="p-1.5"><kbd>Ctrl+P</kbd></td><td class="p-1.5">Command Palette</td></tr>
+          <tr><td class="p-1.5"><kbd>Ctrl+N</kbd></td><td class="p-1.5">새 노트</td></tr>
+          <tr><td class="p-1.5"><kbd>Ctrl+Shift+F</kbd></td><td class="p-1.5">전체 검색</td></tr>
+          <tr><td class="p-1.5"><kbd>Ctrl+G</kbd></td><td class="p-1.5">그래프뷰 토글</td></tr>
+          <tr><td class="p-1.5"><kbd>Ctrl+E</kbd></td><td class="p-1.5">편집/읽기 모드 전환</td></tr>
+          <tr><td class="p-1.5"><kbd>Ctrl+,</kbd></td><td class="p-1.5">설정 열기</td></tr>
+          <tr><td class="p-1.5"><kbd>Ctrl+클릭</kbd></td><td class="p-1.5">새 분할창 열기</td></tr>
+          <tr><td class="p-1.5"><kbd>Ctrl+W</kbd></td><td class="p-1.5">창 닫기</td></tr>
+          <tr><td class="p-1.5"><kbd>Ctrl+Tab</kbd></td><td class="p-1.5">다음 탭</td></tr>
+          <tr><td class="p-1.5"><kbd>Ctrl+R</kbd></td><td class="p-1.5">앱 reload</td></tr>
+          <tr><td class="p-1.5"><kbd>Ctrl+1~6</kbd></td><td class="p-1.5">탭 1~6번 점프</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bg-white p-5 rounded-xl border">
+      <h3 class="font-bold mb-3 text-orange-700">🖥 BSJ AI HUB</h3>
+      <table class="w-full text-sm">
+        <tbody>
+          <tr><td class="p-1.5"><kbd>Cmd+K</kbd></td><td class="p-1.5">캡처 위젯 포커스</td></tr>
+          <tr><td class="p-1.5"><kbd>Cmd+Enter</kbd></td><td class="p-1.5">캡처 텍스트 전송</td></tr>
+          <tr><td class="p-1.5"><kbd>Esc</kbd></td><td class="p-1.5">캡처 닫기</td></tr>
+          <tr><td class="p-1.5"><kbd>F5</kbd></td><td class="p-1.5">대시보드 강제 새로고침</td></tr>
+          <tr><td class="p-1.5"><kbd>F11</kbd></td><td class="p-1.5">전체 화면 (집중 모드)</td></tr>
+          <tr><td class="p-1.5"><kbd>Ctrl+P</kbd></td><td class="p-1.5">PDF 인쇄 (현재 화면)</td></tr>
+        </tbody>
+      </table>
+      <h3 class="font-bold mb-3 mt-5 text-amber-700">🟧 클로드 코드</h3>
+      <table class="w-full text-sm">
+        <tbody>
+          <tr><td class="p-1.5"><kbd>/스킬명</kbd></td><td class="p-1.5">스킬 호출</td></tr>
+          <tr><td class="p-1.5"><kbd>/help</kbd></td><td class="p-1.5">도움말</td></tr>
+          <tr><td class="p-1.5"><kbd>Ctrl+C</kbd></td><td class="p-1.5">현재 작업 중지</td></tr>
+          <tr><td class="p-1.5"><kbd>!</kbd> 접두어</td><td class="p-1.5">bash 명령 직접</td></tr>
+          <tr><td class="p-1.5"><kbd>@파일경로</kbd></td><td class="p-1.5">파일 컨텍스트 포함</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TROUBLESHOOTING ==================== -->
+<section id="troubleshooting" class="anchor">
+  <h2 class="text-3xl font-bold mb-6">🔧 트러블슈팅 빠른 참조</h2>
+
+  <div class="bg-white rounded-xl border overflow-hidden">
+    <table class="w-full text-sm">
+      <thead><tr class="bg-slate-100"><th class="p-3 text-left">증상</th><th class="p-3 text-left">원인</th><th class="p-3 text-left">조치</th></tr></thead>
+      <tbody class="divide-y">
+        <tr><td class="p-3">옵시디언 그래프뷰에 새 노트 안 보임</td><td class="p-3">캐시</td><td class="p-3"><kbd>Ctrl+R</kbd> 또는 "앱 다시 불러오기"</td></tr>
+        <tr><td class="p-3">옵시디언이 한글 문자 경고</td><td class="p-3">Unicode Highlight 기능</td><td class="p-3">설정 → Editor → Unicode Highlight 항목 비활성</td></tr>
+        <tr><td class="p-3">HUB 브라우저가 안 뜸</td><td class="p-3">8765 포트 충돌</td><td class="p-3"><code>netstat -ano | findstr 8765</code> + 프로세스 종료</td></tr>
+        <tr><td class="p-3">data.json 비었음</td><td class="p-3">Ontology 경로 오타</td><td class="p-3"><code>build.py</code> ONTOLOGY 변수 확인</td></tr>
+        <tr><td class="p-3">음성 입력 무반응</td><td class="p-3">Firefox/Safari</td><td class="p-3">Edge 또는 Chrome으로 재접속</td></tr>
+        <tr><td class="p-3">Tier 2 결과 미반영</td><td class="p-3">큐 watcher 정지</td><td class="p-3">작업 스케줄러에서 BSJ-AI-HUB-Watcher Restart</td></tr>
+        <tr><td class="p-3">iframe 빈 화면</td><td class="p-3">CORS / 경로 404</td><td class="p-3">DevTools Network 탭 확인</td></tr>
+        <tr><td class="p-3">OneDrive 동기화 충돌</td><td class="p-3">동시 편집</td><td class="p-3">한쪽 닫고 동기화 완료 대기 후 재오픈</td></tr>
+        <tr><td class="p-3">Dataview 결과 부정확</td><td class="p-3">frontmatter 누락</td><td class="p-3">Properties 패널에서 누락 필드 보강</td></tr>
+        <tr><td class="p-3">두 볼트 wikilink 안 됨</td><td class="p-3">설계상 의도</td><td class="p-3"><code>obsidian://</code> URI로 단방향 점프</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== ROADMAP ==================== -->
+<section id="roadmap" class="anchor">
+  <h2 class="text-3xl font-bold mb-6">🛣 성장 로드맵</h2>
+
+  <div class="space-y-4">
+    <div class="card bg-white p-5 rounded-xl border">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="font-bold">Phase 0~3 (완료)</h3>
+        <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">DONE ✅</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+      <ul class="text-sm mt-3 space-y-1 text-slate-600 list-disc list-inside">
+        <li>Schema 5종 정의 + 14 Object Type</li>
+        <li>핵심 인물 Top 50 식별 + Person 노드</li>
+        <li>관련 leaf 객체 + Case 합성</li>
+        <li>MOC 10종 + 그래프뷰 9 색상 그룹</li>
+      </ul>
+    </div>
+
+    <div class="card bg-white p-5 rounded-xl border">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="font-bold">Phase 4 — Tier 2 자동화</h3>
+        <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">IN PROGRESS 🔧</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
+      <ul class="text-sm mt-3 space-y-1 text-slate-600 list-disc list-inside">
+        <li>✅ <code>_queue/</code> watcher 데몬 (2026-05-03)</li>
+        <li>✅ 6종 Tier 1 핸들러 (morning, weekly, network, jplane, radar, stock)</li>
+        <li>⏳ Tier 2 (client, welcome, marketing-report) 자동화</li>
+        <li>⏳ 실패 시 <code>*.error.json</code> + 빨간 배지</li>
+      </ul>
+    </div>
+
+    <div class="card bg-white p-5 rounded-xl border">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="font-bold">Phase 5 — 빌드 30분 주기</h3>
+        <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">DONE ✅</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+      <p class="text-sm mt-3 text-slate-600">Windows Task Scheduler에 등록 완료. data.json 자동 갱신.</p>
+    </div>
+
+    <div class="card bg-white p-5 rounded-xl border">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="font-bold">Phase 6 — 모바일 접근</h3>
+        <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded">TODO 📱</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+      <ul class="text-sm mt-3 space-y-1 text-slate-600 list-disc list-inside">
+        <li>FastAPI <code>--host 0.0.0.0</code> + 방화벽 8765 허용</li>
+        <li>같은 Wi-Fi 모바일/태블릿 접근</li>
+        <li>모바일 전용 단축 UI (<code>/m</code>)</li>
+      </ul>
+    </div>
+
+    <div class="card bg-white p-5 rounded-xl border">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="font-bold">Phase 7 — OCR / 음성 후처리</h3>
+        <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded">TODO 🎙</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+      <ul class="text-sm mt-3 space-y-1 text-slate-600 list-disc list-inside">
+        <li>야간 배치: Whisper 로컬 모델로 음성 재전사</li>
+        <li>Tesseract/Claude Vision OCR로 영수증·메모 사진</li>
+        <li>frontmatter <code>ocr_text</code> 자동 채움</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="mt-16 pt-8 border-t text-center text-sm text-slate-500">
+  <p>다풀림행정사 사무소 — 백상진 개인 운영 시스템</p>
+  <p class="mt-2 text-xs">Generated 2026-05-03 · 80+ scenarios · 단일 HTML · 인쇄 가능</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+// Search filter
+const search = document.getElementById('search');
+const cards = document.querySelectorAll('.scenario-card');
+search?.addEventListener('input', (e) => {
+  const q = e.target.value.toLowerCase();
+  cards.forEach(card => {
+    const text = card.textContent.toLowerCase();
+    card.style.display = text.includes(q) ? '' : 'none';
+  });
+});
+
+// TOC active highlight
+const sections = document.querySelectorAll('section.anchor');
+const tocLinks = document.querySelectorAll('.toc-item');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      tocLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+    }
+  });
+}, { rootMargin: '-100px 0px -50% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
